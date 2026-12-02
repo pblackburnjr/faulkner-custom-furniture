@@ -49,8 +49,8 @@ p{margin:0 0 1em}
 .btn:hover{background:var(--green-mid);color:#fff}
 .btn.ghost{background:transparent;color:var(--green)}
 .btn.ghost:hover{background:var(--green);color:#fff}
-.hero .btn,.dark .btn{background:#fff;color:var(--green);border-color:#fff}
-.hero .btn:hover,.dark .btn:hover{background:var(--tint)}
+.hero .btn,.dark .btn:not(.ghost){background:#fff;color:var(--green);border-color:#fff}
+.hero .btn:hover,.dark .btn:not(.ghost):hover{background:var(--tint)}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
 .split img{width:100%;border-radius:4px;box-shadow:0 12px 30px rgba(0,0,0,.14);aspect-ratio:4/3;object-fit:cover}
 .grid{display:grid;gap:24px}
@@ -72,6 +72,8 @@ p{margin:0 0 1em}
 .cat-nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px;justify-content:center}
 .cat-nav a{border:1px solid var(--green);border-radius:999px;padding:4px 16px;text-decoration:none;font-family:var(--serif)}
 .cat-nav a:hover{background:var(--green);color:#fff}
+.hero .cat-nav a{color:var(--bg);border-color:var(--tint)}
+.hero .cat-nav a:hover{background:var(--tint);color:var(--green)}
 
 /* fabrics */
 .fam{margin-bottom:46px}
