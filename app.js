@@ -1,6 +1,6 @@
 (function(){
   var $ = function(s,r){return (r||document).querySelector(s)};
-  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&','<':'<','>':'>','"':'"'}[c]})};
+  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&'+'amp;','<':'&'+'lt;','>':'&'+'gt;','"':'&'+'quot;'}[c]})};
 
   // mobile menu
   var tg = $('.nav-toggle'), nav = $('.nav');
