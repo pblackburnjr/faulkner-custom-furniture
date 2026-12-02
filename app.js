@@ -1,6 +1,6 @@
 (function(){
   var $ = function(s,r){return (r||document).querySelector(s)};
-  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
+  var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&','<':'<','>':'>','"':'"'}[c]})};
 
   // mobile menu
   var tg = $('.nav-toggle'), nav = $('.nav');
@@ -54,7 +54,10 @@
         it.variants.map(function(v,i){
           return '<button type="button" class="v-chip" data-vi="'+i+'" aria-pressed="'+(i===0)+'" aria-label="'+esc(v.name)+'" title="'+esc(v.name)+'"><img src="'+(v.swatch||v.img)+'" alt="" loading="lazy"></button>';
         }).join('')+'</div></div>' : '';
-      dlg.innerHTML = '<div class="dlg"><div class="pic">'+pic(it)+'</div><div class="info">'+
+      var dlgPic = (it.variants && it.variants[0] && it.variants[0].img)
+        ? '<img src="'+it.variants[0].img+'" alt="'+esc(it.name)+' in '+esc(it.variants[0].name)+'" loading="lazy">'
+        : pic(it);
+      dlg.innerHTML = '<div class="dlg"><div class="pic">'+dlgPic+'</div><div class="info">'+
         '<button class="close" aria-label="Close" data-close>&times;</button>'+
         '<h2>'+esc(it.name)+'</h2><p class="price" style="font-size:1.3rem">'+(it.price?esc(it.price)+' <small>(base price)</small>':'Request a quote')+'</p>'+
         '<p>Category: '+esc(it.cat)+'. Made to order in our Lincolnton, NC workshop and tailored to your space: choose the fabric and, where needed, the dimensions.</p>'+fab+
