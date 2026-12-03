@@ -1,3 +1,11 @@
+/* ==== SITE CONFIG: ready-but-hidden features. Flip a flag to turn one on. ==== */
+var SITE_CONFIG = {
+  showStartingAtPrices: false,      // set true to label prices "Starting at $X" on cards and in the product dialog
+  startingAtLabel: 'Starting at',
+  showReviews: false,               // set true to show the reviews section on Home once real reviews are added
+  reviews: []                       // e.g. { quote:'...', name:'Customer name', detail:'Sofa, Lincolnton NC' } (real, permitted quotes only)
+};
+/* ============================================================================ */
 (function(){
   var $ = function(s,r){return (r||document).querySelector(s)};
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&'+'amp;','<':'&'+'lt;','>':'&'+'gt;','"':'&'+'quot;'}[c]})};
@@ -13,7 +21,17 @@
     document.addEventListener('keydown',function(e){ if(isOpen() && (e.key==='Escape'||e.key==='Esc')){ setNav(false); tg.focus(); } });
   }
 
-  function priceText(p){ return p ? p : 'Request a quote'; }
+  // header "Request a quote" buttons (injected here so all 8 pages get them)
+  if(nav && !$('.nav-cta',nav)){
+    var nc = document.createElement('a'); nc.className = 'nav-cta'; nc.href = 'contact.html#quote'; nc.textContent = 'Request a quote';
+    nav.appendChild(nc);
+  }
+  if(tg && !$('.hdr-cta')){
+    var hc = document.createElement('a'); hc.className = 'hdr-cta'; hc.href = 'contact.html#quote'; hc.textContent = 'Get a quote';
+    tg.parentNode.insertBefore(hc, tg);
+  }
+
+  function priceText(p){ return p ? (SITE_CONFIG.showStartingAtPrices ? SITE_CONFIG.startingAtLabel+' '+p : p) : 'Request a quote'; }
   function pic(it){
     return it.img ? '<img src="'+it.img+'" alt="'+esc(it.name)+'" loading="lazy">'
                   : '<div class="nophoto">[PLACEHOLDER: photo of '+esc(it.name)+']</div>';
@@ -66,7 +84,7 @@
         : pic(it);
       dlg.innerHTML = '<div class="dlg"><div class="pic">'+dlgPic+'</div><div class="info">'+
         '<button class="close" aria-label="Close" data-close>&times;</button>'+
-        '<h2>'+esc(it.name)+'</h2><p class="price" style="font-size:1.3rem">'+(it.price?esc(it.price)+' <small>(base price)</small>':'Request a quote')+'</p>'+
+        '<h2>'+esc(it.name)+'</h2><p class="price" style="font-size:1.3rem">'+(it.price?(SITE_CONFIG.showStartingAtPrices?esc(priceText(it.price)):esc(it.price)+' <small>(base price)</small>'):'Request a quote')+'</p>'+
         '<p>Category: '+esc(it.cat)+'. Made to order in our Lincolnton, NC workshop and tailored to your space: choose the fabric and, where needed, the dimensions.</p>'+fab+
         (it.desc ? '<p>'+esc(it.desc)+'</p>' : '')+
         (it.dims ? '<h3 class="dims-title">Approximate dimensions</h3><dl class="dims">'+it.dims.map(function(d){
@@ -86,6 +104,19 @@
       dlg.querySelectorAll('.v-chip').forEach(function(b){ b.setAttribute('aria-pressed', b===c); });
     });
     dlg.addEventListener('click',function(e){ if(e.target===dlg || e.target.hasAttribute('data-close')) dlg.close(); });
+  }
+
+  // reviews (Home): shown only when SITE_CONFIG.showReviews is true AND reviews exist
+  var rv = $('#reviews');
+  if(rv && SITE_CONFIG.showReviews && SITE_CONFIG.reviews && SITE_CONFIG.reviews.length){
+    var rg = $('.review-grid',rv);
+    if(rg){
+      rg.innerHTML = SITE_CONFIG.reviews.map(function(r){
+        return '<figure class="review"><blockquote>'+esc(r.quote||'')+'</blockquote><figcaption><strong>'+esc(r.name||'')+'</strong>'+
+          (r.detail ? '<span>'+esc(r.detail)+'</span>' : '')+'</figcaption></figure>';
+      }).join('');
+      rv.hidden = false;
+    }
   }
 
   // fabrics page
