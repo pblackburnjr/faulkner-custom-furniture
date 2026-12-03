@@ -1,39 +1,59 @@
 /* Product and fabric data (from Webador capture). Edit here, pages render from it. */
+/* INTERNAL (never rendered): two guesses to confirm with the client:
+   1) Abigail Sectional photo was matched to this name by guess in the first draft.
+   2) Claire Chair photo is a small dimension screenshot, not named on their current site.
+   Item `note` fields are internal only; category `blurb` IS shown on products.html. */
 var P = 'assets/products/', F = 'assets/fabrics/';
 var CATEGORIES = [
-  { id:'sectionals', name:'Sectionals', items:[
-    { name:'Abigail Sectional', price:'$4,850.00', img:P+'abigail-sectional.png', variants:[
-      { name:'Phoenix Pearl', img:P+'abigail-sectional.png' },
+  { id:'sectionals', name:'Sectionals', blurb:'Standard sectionals are 9 x 9 ft (108" x 108") but are fully customizable to your dimensions and configuration.', items:[
+    { name:'Abigail Sectional', price:'$4,850.00', img:P+'abigail-sectional-ai.jpg', note:'INTERNAL: photo matched to this name by guess in first draft; styled room scene; confirm with client', variants:[
+      { name:'Phoenix Pearl', img:P+'abigail-sectional-ai.jpg' },
       { name:'Hercules Navy', img:P+'abigail-sectional-hercules-navy-high.png', swatch:F+'herculesnavy-high.jpg' }
     ] },
     { name:'Carla Sectional',   price:'$4,850.00' },
-    { name:'Promo Sectional',   price:'$4,850.00', img:P+'sectional2-high.png' }
+    { name:'Promo Sectional',   price:'$4,850.00', img:P+'promo-sectional-ai.jpg' }
   ]},
-  { id:'sofas', name:'Sofas', items:[
+  { id:'sofas', name:'Sofas', blurb:'Sofa length is customizable up to 100" at no extra charge. There is an upcharge to customize depth, or length over 100".', items:[
     { name:'Abigail Sofa', price:'$2,350.00' },
     { name:'Carla Sofa',   price:'$2,350.00' },
-    { name:'Nash Sofa',    price:'$2,350.00' },
-    { name:'Promo Sofa',   price:'$2,350.00', img:P+'promosofa-high.jpg' }
+    { name:'Nash Sofa',    price:'$2,350.00', img:P+'nash-sofa-ai.jpg',
+      desc:'You will love the classic lines of this traditional sofa with English roll arms.',
+      dims:[['Overall height','34"'],['Front to back','34"'],['Side to side','88"'],['Back cushion','20"'],['Seat depth','22.5"'],['Seat height','20"']] },
+    { name:'Promo Sofa',   price:'$2,350.00', img:P+'promo-sofa-ai.jpg',
+      desc:'No matter what your style, this sofa can complement your decor.' },
+    { name:'Restoration Sofa', price:null, img:P+'restoration-sofa-ai.jpg',
+      desc:'The sloped arms give a unique look to casual comfort.',
+      dims:[['Overall height','34"'],['Front to back','39"'],['Side to side','90"'],['Back cushion','18"'],['Seat depth','23"'],['Seat height','18"']] },
+    { name:'Westin Sofa',  price:null, img:P+'westin-sofa-ai.jpg',
+      desc:'One of our most popular sofas, it has a high back for maximum comfort.',
+      dims:[['Overall height','38"'],['Front to back','38"'],['Side to side','90"'],['Back cushion','20"'],['Seat depth','23"'],['Seat height','25"']] }
   ]},
   { id:'chairs', name:'Chairs', items:[
     { name:'Abigail Chair', price:'$1,000.00' },
     { name:'Carla Chair',   price:'$1,000.00' },
-    { name:'Claire Chair',  price:'$1,000.00', img:P+'claire-chair-screenshot-high.png' },
-    { name:'Deanna Chair',  price:'$1,000.00', img:P+'deanna-chair-high.jpg', variants:[
-      { name:'Hailey Cotton', img:P+'deanna-chair-high.jpg', swatch:F+'haileycotton-high.jpg' },
+    { name:'Claire Chair',  price:'$1,000.00', img:P+'claire-chair-ai.jpg', note:'INTERNAL: photo is a small dimension screenshot; not named on their current site; confirm it is Claire' },
+    { name:'Cube Chair',    price:null, img:P+'cube-chair-ai.jpg',
+      dims:[['Width','29.5"'],['Front to back','32.5"'],['Arm height','31"'],['Back cushion','18"'],['Seat depth','19"'],['Seat height','20"']] },
+    { name:'Deanna Chair',  price:'$1,000.00', img:P+'deanna-chair-ai.jpg',
+      dims:[['Overall height','34"'],['Front to back','32"'],['Width','30"'],['Back cushion','20"'],['Seat depth','19"'],['Seat height','20"']], variants:[
+      { name:'Hailey Cotton', img:P+'deanna-chair-ai.jpg', swatch:F+'haileycotton-high.jpg' },
       { name:'Phoenix Beige', img:P+'deanna-chair-phoenix-beige-high.png', swatch:F+'pheonixbeige-high.jpg' },
       { name:'Sugarshack Natural', img:P+'deanna-chair-sugarshack-natural-high.png', swatch:F+'ss-natural-high.jpg' },
       { name:'Hailey Natural', img:P+'deanna-chair-hailey-natural-high.png', swatch:F+'haileynatural-high.jpg' },
       { name:'Meow Pebble', img:P+'deanna-chair-meow-pebble-high.png', swatch:F+'meowpebble-high.jpg' }
     ] },
-    { name:'Emory Chair',   price:'$1,000.00' },
+    { name:'Emory Chair',   price:'$1,000.00', img:P+'emory-chair-ai.jpg', note:'INTERNAL: spelling Emory vs Emery unconfirmed; current site uses both',
+      dims:[['Overall height','31"'],['Arm height','23"'],['Front to back','29"'],['Width','29"'],['Inside back','14"'],['Seat depth','24"'],['Seat height','18"']] },
     { name:'Estelle Chair', price:'$1,000.00' },
-    { name:'Nash Chair',    price:'$1,000.00', img:P+'nash-chair-high.png', variants:[
-      { name:'Hailey Cotton', img:P+'nash-chair-high.png', swatch:F+'haileycotton-high.jpg' },
+    { name:'Low Arm Cube Chair', price:null, img:P+'low-arm-cube-chair-ai.jpg' },
+    { name:'Nash Chair',    price:'$1,000.00', img:P+'nash-chair-ai.jpg',
+      dims:[['Overall height','37"'],['Front to back','36"'],['Width','32"'],['Back cushion','23"'],['Seat depth','24"'],['Seat height','19"']], variants:[
+      { name:'Hailey Cotton', img:P+'nash-chair-ai.jpg', swatch:F+'haileycotton-high.jpg' },
       { name:'Sugarshack Hemp', img:P+'nash-chair-sugarshack-hemp-high.png', swatch:F+'ss-hemp-high.jpg' },
       { name:'Sugarshack Natural', img:P+'nash-chair-sugarshack-natural-high.png', swatch:F+'ss-natural-high.jpg' }
     ] },
-    { name:'Terri Chair',   price:'$1,000.00', img:P+'terri-chair-ai-sugarshack-granite.jpg', variants:[
+    { name:'Terri Chair',   price:'$1,000.00', img:P+'terri-chair-ai-sugarshack-granite.jpg',
+      dims:[['Overall height','36"'],['Front to back','29"'],['Width','28"'],['Back cushion','23"'],['Seat depth','24"'],['Seat height','19"']], variants:[
       { name:'Doyle', img:P+'terri-chair-ai-doyle.jpg', swatch:F+'thumbs/doyle-high.jpg' },
       { name:'Avany Garde Linen/Blue', img:P+'terri-chair-ai-ag-linen-blue.jpg', swatch:F+'thumbs/ag-linenblue-high.jpg' },
       { name:'Avany Garde Linen/Taupe', img:P+'terri-chair-ai-ag-linen-taupe.jpg', swatch:F+'thumbs/ag-linentaupe-high.jpg' },
@@ -64,16 +84,23 @@ var CATEGORIES = [
       { name:'Sugarshack Spa', img:P+'terri-chair-ai-ss-spa.jpg', swatch:F+'thumbs/ss-spa-high.jpg' },
       { name:'Sugarshack Wedgewood', img:P+'terri-chair-ai-ss-wedgewood.jpg', swatch:F+'thumbs/ss-wedgewood-high.jpg' }
     ] },
-    { name:'Westin Chair',  price:'$1,000.00', img:P+'westin-white-high.png' },
-    { name:'Wynne Chair',   price:'$1,000.00', img:P+'wynne2-high.png' }
+    { name:'Westin Chair',  price:'$1,000.00', img:P+'westin-chair-ai.jpg',
+      dims:[['Overall height','38"'],['Front to back','37"'],['Width','30.5"'],['Back cushion','24"'],['Seat depth','24"'],['Seat height','18.5"']] },
+    { name:'Wynne Chair',   price:'$1,000.00', img:P+'wynne-chair-ai.jpg',
+      dims:[['Overall height','37"'],['Front to back','37"'],['Width','30"'],['Back cushion','18.5"'],['Seat depth','22"'],['Seat height','20"']] }
   ]},
   { id:'ottomans', name:'Ottomans', items:[
-    { name:'Sumner Ottomans (Pair)', price:'$350.00', img:P+'sumner-high.jpg' },
-    { name:'Round Ottoman',          price:null, img:P+'roundott-high.jpg' },
+    { name:'Sumner Ottomans (Pair)', price:'$350.00', img:P+'sumner-ottomans-ai.jpg' },
+    { name:'Round Ottoman',          price:null, img:P+'round-ottoman-ai.jpg' },
     { name:'Bench Ottoman',          price:null },
     { name:'Octagon Sumner Ottoman', price:null }
   ]},
-  { id:'headboards', name:'Headboards', items:[] }
+  { id:'headboards', name:'Headboards', blurb:'We specialize in oversized headboards and upholstered wall panels. Contact us to design your own.', items:[
+    { name:'Arched Headboard',       price:null, img:P+'headboard-arch-ai.jpg', note:'INTERNAL: working name, client has not named this style' },
+    { name:'Velvet Panel Headboard', price:null, img:P+'headboard-velvet-panel-ai.jpg', note:'INTERNAL: working name, client has not named this style' },
+    { name:'Cut-Corner Headboard',   price:null, img:P+'headboard-cut-corner-ai.jpg', note:'INTERNAL: working name, client has not named this style' },
+    { name:'Nailhead Headboard',     price:null, img:P+'headboard-nailhead-ai.jpg', note:'INTERNAL: working name, client has not named this style' }
+  ]}
 ];
 
 var FABRICS = [

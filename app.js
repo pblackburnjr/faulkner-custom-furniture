@@ -37,8 +37,9 @@
     CATEGORIES.forEach(function(c){
       navh += '<a href="#'+c.id+'">'+c.name+'</a>';
       h += '<section id="'+c.id+'" aria-labelledby="h-'+c.id+'"><h2 class="cat-title" id="h-'+c.id+'">'+c.name+'</h2>';
+      if(c.blurb){ h += '<p class="cat-blurb">'+esc(c.blurb)+'</p>'; }
       if(c.items.length){ h += '<div class="grid g4">'+c.items.map(card).join('')+'</div>'; }
-      else { h += '<div class="panel"><p><span class="ph">[PLACEHOLDER: headboard styles, sizes and photos &mdash; none were in the Webador draft]</span></p><a class="btn" href="contact.html?product=Custom%20headboard#quote">Request a headboard quote</a></div>'; }
+      if(c.id==='headboards'){ h += (c.items.length?'<div style="height:24px"></div>':'')+'<div class="panel"><a class="btn" href="contact.html?product=Custom%20headboard#quote">Request a custom headboard quote</a></div>'; }
       h += '</section><div style="height:48px"></div>';
     });
     prod.innerHTML = h; var cn=$('#catnav'); if(cn) cn.innerHTML=navh;
@@ -61,7 +62,11 @@
         '<button class="close" aria-label="Close" data-close>&times;</button>'+
         '<h2>'+esc(it.name)+'</h2><p class="price" style="font-size:1.3rem">'+(it.price?esc(it.price)+' <small>(base price)</small>':'Request a quote')+'</p>'+
         '<p>Category: '+esc(it.cat)+'. Made to order in our Lincolnton, NC workshop and tailored to your space: choose the fabric and, where needed, the dimensions.</p>'+fab+
-        '<p><span class="ph">[PLACEHOLDER: dimensions, materials and construction details for '+esc(it.name)+']</span></p>'+
+        (it.desc ? '<p>'+esc(it.desc)+'</p>' : '')+
+        (it.dims ? '<h3 class="dims-title">Approximate dimensions</h3><dl class="dims">'+it.dims.map(function(d){
+          return '<dt>'+esc(d[0])+'</dt><dd>'+esc(d[1])+'</dd>';
+        }).join('')+'</dl>'
+        : '<p><span class="ph">[PLACEHOLDER: dimensions, materials and construction details for '+esc(it.name)+']</span></p>')+
         '<a class="btn" href="contact.html?product='+encodeURIComponent(it.name)+'#quote">Request a quote</a></div></div>';
       dlg.currentItem = it;
       dlg.showModal();
@@ -86,7 +91,7 @@
         var chip = s[1] ? '<img src="'+F+s[1]+'" alt="'+esc(f.fam+' '+s[0])+'" loading="lazy">'
                         : '<div class="nophoto">[PLACEHOLDER: swatch photo]</div>';
         return '<div class="sw"><div class="chip">'+chip+'</div><div class="t"><strong>'+esc(f.fam)+' &ndash; '+esc(s[0])+'</strong>'+
-          '<a class="price" href="contact.html?swatch='+encodeURIComponent(f.fam+' - '+s[0])+'#quote">Free swatch request</a></div></div>';
+          '<a class="price" href="contact.html?swatch='+encodeURIComponent(f.fam+' - '+s[0])+'#quote">Contact us for samples!</a></div></div>';
       }).join('')+'</div>'
       : '<div class="fam-empty"><span class="ph">[PLACEHOLDER: colors and swatch photos for '+esc(f.fam)+']</span> &mdash; listed in the draft with no colors.</div>';
       return '<section class="fam" id="'+id+'"><h2>'+esc(f.fam)+'</h2>'+body+'</section>';
