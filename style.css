@@ -168,5 +168,83 @@ dialog::backdrop{background:rgba(35,45,44,.6)}
   .section{padding:44px 0}.hero{padding:48px 0}
   .card .btn{width:100%;text-align:center}
 }
-@media(max-width:400px){.g3,.g4{grid-template-columns:1fr}}
+/* ---- phone-size pass (2026-12-03): everything below is media-scoped ---- */
+@media(min-width:641px) and (max-width:900px){
+  dialog{max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);overflow-y:auto}
+  .dlg .close{width:44px;height:44px;display:flex;align-items:center;justify-content:center;padding:0}
+}
+@media(max-width:640px){
+  html{scroll-padding-top:76px}
+  a,button,summary{-webkit-tap-highlight-color:rgba(73,90,88,.2);touch-action:manipulation}
+  img,table,iframe{max-width:100%}
+  .ph,.draft-note{overflow-wrap:anywhere}
+
+  /* header: sticky, one row, CSS hamburger */
+  .site-header{position:sticky;top:0;z-index:50;padding:8px 0;text-align:left}
+  .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{gap:10px;min-width:0;flex:1 1 auto}
+  .brand img{height:40px;flex:none}
+  .brand span{font-size:1.05rem;line-height:1.2;min-width:0}
+  .nav-toggle{display:block;flex:none;position:relative;width:44px;height:44px;margin:0;padding:0;font-size:0;border-radius:8px}
+  .nav-toggle::before{content:"";position:absolute;left:11px;right:11px;top:50%;height:2px;margin-top:-1px;background:currentColor;border-radius:1px;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
+  .nav-toggle[aria-expanded="true"]{background:var(--tint)}
+  .nav{position:absolute;left:0;right:0;top:100%;margin:0;gap:0;padding:0;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 12px 24px rgba(0,0,0,.18);text-align:left;max-height:calc(100vh - 62px);max-height:calc(100dvh - 62px);overflow-y:auto}
+  .nav a{display:flex;align-items:center;min-height:48px;padding:10px 20px;border-radius:0;border-bottom:1px solid var(--line)}
+  .nav a:last-child{border-bottom:0}
+
+  /* hero */
+  .hero{padding:36px 0}
+  .hero h1{font-size:1.8rem}
+  .hero p{font-size:1rem}
+  .hero .btn{min-height:48px;display:inline-flex;align-items:center;justify-content:center}
+
+  /* product cards: 2 columns, compact */
+  .g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .card .pic{padding:6px}
+  .card .body{padding:10px 10px 12px}
+  .card h3{font-size:1rem;overflow-wrap:anywhere}
+  .card .name-open{display:block;width:100%;min-height:44px;overflow-wrap:anywhere}
+  .card .price{font-size:.9rem}
+  .card .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:6px 10px;font-size:.9rem}
+  .nophoto{font-size:.8rem}
+
+  /* category / family pills: one scrolling row */
+  .cat-nav{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:6px 0;scrollbar-width:none}
+  .cat-nav::-webkit-scrollbar{display:none}
+  .cat-nav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;scroll-snap-align:start}
+
+  /* product dialog: full-screen sheet */
+  body:has(dialog[open]){overflow:hidden}
+  dialog{position:fixed;inset:0;width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0;overflow-y:auto;overscroll-behavior:contain}
+  .dlg{display:block}
+  .dlg .pic{padding:12px;justify-content:center}
+  .dlg .pic img{max-height:42vh;object-fit:contain;margin:0 auto}
+  .dlg .pic .nophoto{min-height:180px}
+  .dlg .info{padding:18px 18px 0}
+  .dlg .close{position:fixed;top:10px;right:10px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:1.8rem;z-index:5;float:none;display:flex;align-items:center;justify-content:center;padding:0}
+  .dlg .info h2{padding-right:44px}
+  .dlg .info>.btn{position:sticky;bottom:0;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;margin:20px -18px 0;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));border-radius:0;box-shadow:0 -6px 14px rgba(0,0,0,.12)}
+  .v-chips{gap:10px;flex-wrap:wrap}
+  .v-label{display:block}
+
+  /* fabrics */
+  .swatches{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .sw .price{display:inline-block;min-height:44px;padding:10px 0;font-size:.85rem}
+  .panel{padding:18px}
+
+  /* forms */
+  input,textarea,select{font-size:16px;min-height:48px}
+  textarea{min-height:120px}
+  form .row{margin-bottom:14px}
+  form .btn{width:100%;min-height:48px}
+
+  /* standalone links + footer */
+  .panel>a:not(.btn),.panel p:not(.form-note)>a,p.center>a:only-child:not(.btn){display:inline-block;padding:10px 0;min-height:44px}
+  .brand,.skip{min-height:44px}
+  .panel a{overflow-wrap:anywhere}
+  table.hours td{overflow-wrap:anywhere}
+  .site-footer a{display:inline-block;padding:10px 0;min-height:44px;overflow-wrap:anywhere}
+  .site-footer .copy{font-size:.85rem}
+}
+@media(max-width:339px){.g3,.g4{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}

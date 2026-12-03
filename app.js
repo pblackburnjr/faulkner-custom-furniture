@@ -3,10 +3,15 @@
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&'+'amp;','<':'&'+'lt;','>':'&'+'gt;','"':'&'+'quot;'}[c]})};
 
   // mobile menu
-  var tg = $('.nav-toggle'), nav = $('.nav');
-  if(tg){ tg.addEventListener('click',function(){
-    var o = nav.classList.toggle('open'); tg.setAttribute('aria-expanded',o);
-  }); }
+  var tg = $('.nav-toggle'), nav = $('.nav'), hdr = $('.site-header');
+  if(tg && nav){
+    var setNav = function(o){ if(o){nav.classList.add('open')}else{nav.classList.remove('open')} tg.setAttribute('aria-expanded',o); };
+    var isOpen = function(){ return nav.classList.contains('open'); };
+    tg.addEventListener('click',function(){ setNav(!isOpen()); });
+    nav.addEventListener('click',function(e){ if(e.target.closest('a')) setNav(false); });
+    document.addEventListener('click',function(e){ if(isOpen() && hdr && !hdr.contains(e.target)) setNav(false); });
+    document.addEventListener('keydown',function(e){ if(isOpen() && (e.key==='Escape'||e.key==='Esc')){ setNav(false); tg.focus(); } });
+  }
 
   function priceText(p){ return p ? p : 'Request a quote'; }
   function pic(it){
