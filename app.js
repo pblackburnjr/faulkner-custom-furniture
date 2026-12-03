@@ -15,8 +15,9 @@
   }
   function card(it){
     var q = 'contact.html?product='+encodeURIComponent(it.name)+'#quote';
-    return '<article class="card"><div class="pic">'+pic(it)+'</div><div class="body">'+
-      '<h3>'+esc(it.name)+'</h3><div class="price">'+esc(priceText(it.price))+'</div>'+
+    var open = 'type="button" data-detail="'+esc(it.name)+'"';
+    return '<article class="card"><button class="pic" '+open+' aria-label="View details for '+esc(it.name)+'">'+pic(it)+'</button><div class="body">'+
+      '<h3><button class="name-open" '+open+'>'+esc(it.name)+'</button></h3><div class="price">'+esc(priceText(it.price))+'</div>'+
       '<div class="actions"><button class="btn ghost" data-detail="'+esc(it.name)+'">View details</button></div></div></article>';
   }
   function allItems(){
