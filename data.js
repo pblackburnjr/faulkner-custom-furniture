@@ -16,6 +16,7 @@ var CATEGORIES = [
   { id:'sofas', name:'Sofas', blurb:'Sofa length is customizable up to 100" at no extra charge. There is an upcharge to customize depth, or length over 100".', items:[
     { name:'Abigail Sofa', price:'$2,350.00' },
     { name:'Carla Sofa',   price:'$2,350.00' },
+    { name:'Cube Sofa',    price:null, img:P+'cube-sofa-ai.jpg' },
     { name:'Nash Sofa',    price:'$2,350.00', img:P+'nash-sofa-ai.jpg',
       desc:'You will love the classic lines of this traditional sofa with English roll arms.',
       dims:[['Overall height','34"'],['Front to back','34"'],['Side to side','88"'],['Back cushion','20"'],['Seat depth','22.5"'],['Seat height','20"']] },
@@ -24,6 +25,7 @@ var CATEGORIES = [
     { name:'Restoration Sofa', price:null, img:P+'restoration-sofa-ai.jpg',
       desc:'The sloped arms give a unique look to casual comfort.',
       dims:[['Overall height','34"'],['Front to back','39"'],['Side to side','90"'],['Back cushion','18"'],['Seat depth','23"'],['Seat height','18"']] },
+    { name:'Terri Sofa',   price:null, img:P+'terri-sofa-ai.jpg' },
     { name:'Westin Sofa',  price:null, img:P+'westin-sofa-ai.jpg',
       desc:'One of our most popular sofas, it has a high back for maximum comfort.',
       dims:[['Overall height','38"'],['Front to back','38"'],['Side to side','90"'],['Back cushion','20"'],['Seat depth','23"'],['Seat height','25"']] }
