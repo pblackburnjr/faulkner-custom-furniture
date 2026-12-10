@@ -98,10 +98,10 @@ var CATEGORIES = [
     { name:'Octagon Sumner Ottoman', price:null }
   ]},
   { id:'headboards', name:'Headboards', blurb:'We specialize in oversized headboards and upholstered wall panels. Contact us to design your own.', items:[
-    { name:'Arched Headboard',       price:null, img:P+'headboard-arch-ai.jpg', note:'INTERNAL: working name, client has not named this style' },
-    { name:'Velvet Panel Headboard', price:null, img:P+'headboard-velvet-panel-ai.jpg', note:'INTERNAL: working name, client has not named this style' },
-    { name:'Cut-Corner Headboard',   price:null, img:P+'headboard-cut-corner-ai.jpg', note:'INTERNAL: working name, client has not named this style' },
-    { name:'Nailhead Headboard',     price:null, img:P+'headboard-nailhead-ai.jpg', note:'INTERNAL: working name, client has not named this style' }
+    { name:'Arched Headboard',       price:null, img:P+'headboard-arch-ai.jpg', note:'INTERNAL: name confirmed by David on the Dec 9, 2026 call; sizes and prices still pending' },
+    { name:'Velvet Panel Headboard', price:null, img:P+'headboard-velvet-panel-ai.jpg', note:'INTERNAL: name confirmed by David on the Dec 9, 2026 call; sizes and prices still pending' },
+    { name:'Cut-Corner Headboard',   price:null, img:P+'headboard-cut-corner-ai.jpg', note:'INTERNAL: name confirmed by David on the Dec 9, 2026 call; sizes and prices still pending' },
+    { name:'Nailhead Headboard',     price:null, img:P+'headboard-nailhead-ai.jpg', note:'INTERNAL: name confirmed by David on the Dec 9, 2026 call; sizes and prices still pending' }
   ]}
 ];
 
