@@ -43,11 +43,13 @@ var SITE_CONFIG = {
                   : '<div class="nophoto">[PLACEHOLDER: photo of '+esc(it.name)+']</div>';
   }
   // fab (optional): a fabric from FLIST; photographed seating cards then show their preview in that fabric
-  function card(it, fab){
+  // o.fav: add a Save button (products.html)
+  function card(it, fab, o){
     var open = 'type="button" data-detail="'+esc(it.name)+'"';
     var pv = fab && it.img && it.previewDir && isSeatItem(it);
     var img = pv ? '<img src="'+it.previewDir+fab.slug+'.jpg" alt="'+esc('Preview of '+it.name+' in '+fab.label)+'" loading="lazy" data-fallback="'+esc(it.img)+'">' : pic(it);
-    return '<article class="card'+(pv?' has-pv':'')+'" id="piece-'+slugify(it.name)+'"><button class="pic" '+open+' aria-label="View details for '+esc(it.name)+'">'+img+'</button><div class="body">'+
+    var fav = o && o.fav && it.img ? favBtn(it.name, pv ? fab.slug : '', 'fav-card') : '';
+    return '<article class="card'+(pv?' has-pv':'')+'" id="piece-'+slugify(it.name)+'" data-piece="'+esc(it.name)+'">'+fav+'<button class="pic" '+open+' aria-label="View details for '+esc(it.name)+'">'+img+'</button><div class="body">'+
       (pv ? '<p class="card-pv">Preview in '+esc(fab.label)+'</p>' : '')+
       '<h3><button class="name-open" '+open+'>'+esc(it.name)+'</button></h3><div class="price">'+priceHtml(it.price)+'</div>'+
       '<div class="actions"><button class="btn ghost" data-detail="'+esc(it.name)+'">View details</button></div></div></article>';
@@ -78,8 +80,81 @@ var SITE_CONFIG = {
   document.addEventListener('error',function(e){
     var t = e.target; if(!t || t.tagName!=='IMG' || !t.hasAttribute('data-fallback')) return;
     var fb = t.getAttribute('data-fallback'); t.removeAttribute('data-fallback'); t.src = fb;
-    var c = t.closest('.card'); if(c){ var cap = $('.card-pv',c); if(cap) cap.remove(); }
+    var c = t.closest('.card');
+    if(c){ var cap = $('.card-pv',c); if(cap) cap.remove(); var fv = $('[data-fav-piece]',c); if(fv) setFavTarget(fv, fv.getAttribute('data-fav-piece'), ''); }
   }, true);
+
+  // ---- saved favorites (localStorage "faulkner_favorites_v1"), deduped by piece + fabric ----
+  var FAV_KEY = 'faulkner_favorites_v1', favMem = [], favSubs = [];
+  var HEART_OFF = '♡', HEART_ON = '♥︎';
+  var favId = function(piece, slug){ return slugify(piece)+'::'+(slug||''); };
+  function favLoad(){
+    var raw = null;
+    try{ raw = JSON.parse(localStorage.getItem(FAV_KEY) || '[]'); }catch(err){ raw = favMem; }
+    if(!Array.isArray(raw)) raw = [];
+    var seen = {};
+    return raw.filter(function(f){
+      if(!f || typeof f.piece!=='string' || !f.piece) return false;
+      var k = favId(f.piece, f.fabric); if(seen[k]) return false; seen[k] = 1; f.key = k; f.fabric = f.fabric || ''; return true;
+    });
+  }
+  function favStore(list){
+    favMem = list;
+    try{ localStorage.setItem(FAV_KEY, JSON.stringify(list)); }catch(err){ /* storage blocked: keep in memory for this page */ }
+    favNotify();
+  }
+  function favHas(piece, slug){ var k = favId(piece, slug); return favLoad().some(function(f){ return f.key===k; }); }
+  function favToggle(piece, slug){
+    var k = favId(piece, slug), list = favLoad(), had = list.some(function(f){ return f.key===k; });
+    favStore(had ? list.filter(function(f){ return f.key!==k; }) : list.concat([{ key:k, piece:piece, fabric:slug||'', added:Date.now() }]));
+  }
+  function favRemove(k){ favStore(favLoad().filter(function(f){ return f.key!==k; })); }
+  // display info for one saved favorite
+  function favView(f){
+    var it = findPiece(f.piece), fb = findFabric(f.fabric);
+    return { key:f.key, name: it ? it.name : f.piece, fab: fb, fabText: fb ? fb.label : 'Default studio photo',
+      thumb: it && fb && it.previewDir ? it.previewDir+fb.slug+'.jpg' : (it && it.img) || '', fallback: (it && it.img) || '' };
+  }
+  function favLine(v){ return v.name+' (fabric: '+(v.fab ? v.fab.label : 'default studio photo, fabric not chosen yet')+')'; }
+  function favListHtml(list){
+    return list.map(function(f){
+      var v = favView(f);
+      var img = v.thumb ? '<img src="'+esc(v.thumb)+'" alt="" width="900" height="675" loading="lazy"'+(v.fallback && v.fallback!==v.thumb ? ' data-fallback="'+esc(v.fallback)+'"' : '')+'>' : '<span class="fav-noimg" aria-hidden="true"></span>';
+      return '<li class="fav-item">'+img+'<div class="fav-meta"><strong>'+esc(v.name)+'</strong><span>'+esc(v.fabText)+'</span></div>'+
+        '<button type="button" class="fav-x" data-fav-remove="'+esc(v.key)+'" aria-label="Remove '+esc(v.name+', '+v.fabText)+' from saved">&times;</button></li>';
+    }).join('');
+  }
+  function favBtn(piece, slug, cls){
+    return '<button type="button" class="fav-btn'+(cls ? ' '+cls : '')+'" data-fav-piece="'+esc(piece)+'" data-fav-fabric="'+esc(slug||'')+'" aria-pressed="false">'+
+      '<span class="fav-ic" aria-hidden="true">'+HEART_OFF+'</span><span class="fav-t">Save</span></button>';
+  }
+  function paintFav(b){
+    var piece = b.getAttribute('data-fav-piece'), slug = b.getAttribute('data-fav-fabric') || '', on = favHas(piece, slug), fb = findFabric(slug);
+    b.setAttribute('aria-pressed', on);
+    b.setAttribute('aria-label', 'Save '+piece+(fb ? ' in '+fb.label : ', default studio photo')+' to favorites');
+    var ic = $('.fav-ic',b), t = $('.fav-t',b);
+    if(ic) ic.textContent = on ? HEART_ON : HEART_OFF;
+    if(t) t.textContent = on ? 'Saved' : 'Save';
+  }
+  function setFavTarget(b, piece, slug){ if(!b) return; b.setAttribute('data-fav-piece', piece); b.setAttribute('data-fav-fabric', slug||''); paintFav(b); }
+  function favNotify(){
+    document.querySelectorAll('[data-fav-piece]').forEach(paintFav);
+    var list = favLoad(); favSubs.forEach(function(fn){ fn(list); });
+  }
+  // capture phase: Save never bubbles into the card/modal open handlers
+  document.addEventListener('click',function(e){
+    var b = e.target.closest && e.target.closest('[data-fav-piece],[data-fav-remove],[data-fav-clear]'); if(!b) return;
+    e.stopPropagation();
+    if(b.hasAttribute('data-fav-piece')) favToggle(b.getAttribute('data-fav-piece'), b.getAttribute('data-fav-fabric'));
+    else if(b.hasAttribute('data-fav-remove')){
+      // keep keyboard focus inside the list after removal
+      var li = b.closest('li'), ul = li && li.parentNode, idx = ul ? Array.prototype.indexOf.call(ul.children, li) : -1;
+      favRemove(b.getAttribute('data-fav-remove'));
+      if(ul){ var xs = ul.querySelectorAll('.fav-x'); var nx = xs[Math.min(idx, xs.length-1)]; if(nx) nx.focus(); }
+    }
+    else favStore([]);
+  }, true);
+  window.addEventListener('storage',function(e){ if(e.key===FAV_KEY) favNotify(); });
 
   // home featured
   var feat = $('#featured');
@@ -105,7 +180,8 @@ var SITE_CONFIG = {
             '<img class="spot-img on" src="'+spSrc(sp.p,sp.f)+'" alt="" width="900" height="675">'+
             '<img class="spot-img" alt="" width="900" height="675" aria-hidden="true">'+
           '</div>'+
-          '<p class="spot-cap" aria-live="polite"><span class="spot-chip"><img src="'+sp.f.img+'" alt="" width="600" height="600"></span><span class="spot-cap-t"><strong></strong><span></span></span></p>'+
+          '<div class="spot-capbar"><p class="spot-cap" aria-live="polite"><span class="spot-chip"><img src="'+sp.f.img+'" alt="" width="600" height="600"></span><span class="spot-cap-t"><strong></strong><span></span></span></p>'+
+          favBtn(sp.p.name, sp.f.slug, 'fav-spot')+'</div>'+
         '</div>'+
         '<div class="spot-ctrl">'+
           '<p class="spot-label" id="sp-pl">1. Choose a piece</p>'+
@@ -130,8 +206,11 @@ var SITE_CONFIG = {
         $('[data-sp-quote]',spot).href = 'contact.html?piece='+encodeURIComponent(sp.p.name)+'&fabric='+encodeURIComponent(sp.f.slug)+'#quote';
         imgs[sp.layer].alt = 'Preview of '+sp.p.name+' in '+sp.f.label;
       };
+      // Save follows the current pick immediately (piece + fabric)
+      var spFav = function(){ setFavTarget($('[data-fav-piece]',spot), sp.p.name, sp.f.slug); };
       var spShow = function(){
         var u = spSrc(sp.p,sp.f), tok = ++sp.token;
+        spFav();
         spot.querySelectorAll('[data-sp-p]').forEach(function(b){ b.setAttribute('aria-pressed', SP_PIECES[+b.getAttribute('data-sp-p')]===sp.p); });
         spot.querySelectorAll('[data-sp-f]').forEach(function(b){ b.setAttribute('aria-pressed', SP_FABS[+b.getAttribute('data-sp-f')]===sp.f); });
         var next = imgs[1-sp.layer], cur = imgs[sp.layer];
@@ -161,26 +240,20 @@ var SITE_CONFIG = {
         else preload(sp.p, SP_FABS[+b.getAttribute('data-sp-f')]);
       };
       spot.addEventListener('pointerover',warm); spot.addEventListener('focusin',warm);
-      spCaption();
+      spCaption(); spFav();
     }
   }
 
-  // products page
+  // products page: sticky toolbar (category filter + catalog-wide fabric preview) above the catalog
   var prod = $('#catalog');
-  var urlFab = prod ? findFabric(params.get('fabric')) : null;
+  var urlFab = prod ? findFabric(params.get('fabric')) : null; // current catalog fabric (also preselects the detail dialog)
   if(prod && HAS_DATA){
-    var h='', navh='';
-    if(urlFab){
-      h += '<div class="fab-banner" role="status"><span class="fab-banner-chip"><img src="'+urlFab.img+'" alt="" width="600" height="600"></span>'+
-        '<p>Showing previews in <strong>'+esc(urlFab.fam+', '+urlFab.color)+'</strong><span>Open any seating piece to try another fabric.</span></p>'+
-        '<a class="fab-banner-clear" href="products.html">Clear fabric</a></div>';
-    }
+    var h='';
     CATEGORIES.forEach(function(c){
       var shot = c.items.filter(function(i){ return i.img; }), soon = c.items.filter(function(i){ return !i.img; });
-      navh += '<a href="#'+c.id+'">'+c.name+'</a>';
       h += '<section class="cat" id="'+c.id+'" aria-labelledby="h-'+c.id+'"><h2 class="cat-title" id="h-'+c.id+'">'+c.name+'</h2>';
       if(c.blurb){ h += '<p class="cat-blurb">'+esc(c.blurb)+'</p>'; }
-      if(shot.length){ h += '<div class="grid g4">'+shot.map(function(i){ return card(i, urlFab); }).join('')+'</div>'; }
+      if(shot.length){ h += '<div class="grid g4">'+shot.map(function(i){ return card(i, urlFab, {fav:true}); }).join('')+'</div>'; }
       if(soon.length){
         h += '<div class="also"><h3 class="also-h">Also available to order <span>Studio photos coming soon</span></h3><ul class="also-list">'+
           soon.map(function(i){
@@ -191,7 +264,97 @@ var SITE_CONFIG = {
       if(c.id==='headboards'){ h += '<div class="panel hb-cta"><p>Have a shape or size in mind? We design headboards and wall panels to order.</p><a class="btn" href="contact.html?product=Custom%20headboard#quote">Request a custom headboard quote</a></div>'; }
       h += '</section>';
     });
-    prod.innerHTML = h; var cn=$('#catnav'); if(cn) cn.innerHTML=navh;
+    prod.innerHTML = h;
+
+    // toolbar markup: fabric options grouped by color family
+    var fabOpts = FABRIC_COLORS.map(function(c){
+      var xs = FLIST.filter(function(x){ return x.tag===c.id; }); if(!xs.length) return '';
+      return '<optgroup label="'+esc(c.name)+'">'+xs.map(function(x){ return '<option value="'+esc(x.slug)+'">'+esc(x.fam+' – '+x.color)+'</option>'; }).join('')+'</optgroup>';
+    }).join('');
+    var other = FLIST.filter(function(x){ return !FABRIC_COLORS.some(function(c){ return c.id===x.tag; }); });
+    if(other.length) fabOpts += '<optgroup label="Other">'+other.map(function(x){ return '<option value="'+esc(x.slug)+'">'+esc(x.fam+' – '+x.color)+'</option>'; }).join('')+'</optgroup>';
+    var tb = document.createElement('div');
+    tb.className = 'cat-toolbar'; tb.id = 'cat-toolbar'; tb.setAttribute('role','region'); tb.setAttribute('aria-label','Filter and preview the catalog');
+    tb.innerHTML = '<div class="ct-inner">'+
+      '<div class="ct-pills" role="group" aria-label="Filter by category"><button type="button" class="fbtn ct-pill" data-ct-cat="" aria-pressed="true">All</button>'+
+        CATEGORIES.map(function(c){ return '<button type="button" class="fbtn ct-pill" data-ct-cat="'+c.id+'" aria-pressed="false">'+esc(c.name)+'</button>'; }).join('')+'</div>'+
+      '<div class="ct-fab"><label class="ct-label" for="ct-fabric">Preview all in fabric</label>'+
+        '<div class="ct-fabrow"><span class="ct-chip" aria-hidden="true"><img alt="" width="600" height="600" hidden></span>'+
+        '<select id="ct-fabric" class="ct-select" autocomplete="off"><option value="">Studio photos (choose a fabric…)</option>'+fabOpts+'</select>'+
+        '<button type="button" class="ct-reset" data-ct-reset hidden aria-label="Reset fabric preview to studio photos">Reset</button></div></div>'+
+      '</div><p class="sr-only" data-ct-status aria-live="polite"></p>';
+    var sent = document.createElement('div'); sent.className = 'ct-sentinel'; sent.setAttribute('aria-hidden','true');
+    prod.parentNode.insertBefore(sent, prod); prod.parentNode.insertBefore(tb, prod);
+
+    // keep the toolbar directly below the header: measure header (sticky on mobile only) + toolbar heights
+    var root = document.documentElement;
+    var measure = function(){
+      var hh = 0;
+      if(hdr){ var pos = getComputedStyle(hdr).position; if(pos==='sticky' || pos==='fixed') hh = Math.round(hdr.getBoundingClientRect().height); }
+      root.style.setProperty('--hdr-h', hh+'px');
+      root.style.setProperty('--ct-h', Math.round(tb.getBoundingClientRect().height)+'px');
+      return hh;
+    };
+    measure();
+    window.addEventListener('resize', measure);
+    if(window.ResizeObserver){ var ro = new ResizeObserver(function(){ measure(); }); if(hdr) ro.observe(hdr); ro.observe(tb); }
+    window.addEventListener('load', measure);
+
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var toCatalogTop = function(){
+      var y = sent.getBoundingClientRect().top + window.pageYOffset - measure();
+      if(window.pageYOffset > y + 2){ try{ window.scrollTo({top:y, behavior: reduce ? 'auto' : 'smooth'}); }catch(err){ window.scrollTo(0, y); } }
+    };
+
+    // category filter
+    var setCat = function(id){
+      prod.querySelectorAll('.cat').forEach(function(sec){ sec.hidden = !!id && sec.id!==id; });
+      tb.querySelectorAll('[data-ct-cat]').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-ct-cat')===id); });
+      var c = CATEGORIES.filter(function(x){ return x.id===id; })[0];
+      $('[data-ct-status]',tb).textContent = c ? 'Showing '+c.name+' only' : 'Showing all categories';
+    };
+    tb.addEventListener('click',function(e){
+      var b = e.target.closest('[data-ct-cat]');
+      if(b){
+        setCat(b.getAttribute('data-ct-cat')); toCatalogTop();
+        // bring the tapped pill into view inside its scrolling row only (never scrolls the page)
+        var row = b.parentNode, bl = b.offsetLeft - row.offsetLeft;
+        if(row.scrollWidth > row.clientWidth){
+          if(bl < row.scrollLeft + 20) row.scrollLeft = Math.max(0, bl - 20);
+          else if(bl + b.offsetWidth > row.scrollLeft + row.clientWidth - 20) row.scrollLeft = bl + b.offsetWidth - row.clientWidth + 20;
+        }
+        return;
+      }
+      if(e.target.closest('[data-ct-reset]')){ ctSel.value = ''; setCatFab(null); ctSel.focus(); }
+    });
+
+    // catalog-wide fabric: re-render the photographed seating cards in that fabric, sync the URL
+    var ctSel = $('#ct-fabric',tb), ctChip = $('.ct-chip img',tb), ctReset = $('[data-ct-reset]',tb);
+    var setCatFab = function(fab, initial){
+      urlFab = fab;
+      prod.querySelectorAll('.card[data-piece]').forEach(function(el){
+        var it = findPiece(el.getAttribute('data-piece'));
+        if(!it || !it.previewDir || !isSeatItem(it)) return;
+        var wrap = document.createElement('div'); wrap.innerHTML = card(it, fab, {fav:true});
+        var nc = wrap.firstChild; if(el.classList.contains('is-target')) nc.classList.add('is-target');
+        el.parentNode.replaceChild(nc, el);
+      });
+      favNotify();
+      if(fab){ ctChip.src = fab.img; ctChip.hidden = false; } else { ctChip.removeAttribute('src'); ctChip.hidden = true; }
+      tb.classList.toggle('has-fab', !!fab); ctReset.hidden = !fab;
+      if(!initial){
+        var n = prod.querySelectorAll('.card.has-pv').length;
+        $('[data-ct-status]',tb).textContent = fab ? n+' pieces now previewed in '+fab.label : 'Showing studio photos';
+      }
+      if(window.history && history.replaceState){
+        var q = new URLSearchParams(location.search);
+        if(fab) q.set('fabric', fab.slug); else q.delete('fabric');
+        var qs = q.toString();
+        history.replaceState(history.state, '', location.pathname+(qs ? '?'+qs : '')+location.hash);
+      }
+    };
+    ctSel.addEventListener('change',function(){ setCatFab(findFabric(ctSel.value)); });
+    if(urlFab){ ctSel.value = urlFab.slug; setCatFab(urlFab, true); }
   }
 
   // detail dialog (seating: "Your fabric" bar + 64-fabric picker; headboards: unchanged)
@@ -234,6 +397,7 @@ var SITE_CONFIG = {
         bar.classList.toggle('empty', !sel);
       }
       var q = $('[data-quote]',dlg); if(q) q.href = quoteHref(it, sel);
+      setFavTarget($('.dlg-fav [data-fav-piece]',dlg), it.name, sel ? sel.slug : '');
     };
 
     var pickerHtml = function(){
@@ -308,6 +472,7 @@ var SITE_CONFIG = {
       dlg.innerHTML = '<div class="dlg"><div class="pic">'+pic(it)+'</div><div class="info">'+
         '<button class="close" aria-label="Close" data-close>&times;</button>'+
         '<h2>'+esc(it.name)+'</h2><p class="price" style="font-size:1.3rem">'+(it.price?(SITE_CONFIG.showStartingAtPrices?esc(priceText(it.price)):esc(it.price)+' <small>(base price)</small>'):priceHtml(null))+'</p>'+
+        '<div class="dlg-fav">'+favBtn(it.name, '', 'fav-lg')+'</div>'+
         '<p>Category: '+esc(it.cat)+'. Made to order in our Lincolnton, NC workshop and tailored to your space: choose the fabric and, where needed, the dimensions.</p>'+fab+
         (it.desc ? '<p>'+esc(it.desc)+'</p>' : '')+
         (it.dims ? '<h3 class="dims-title">Approximate dimensions</h3><dl class="dims">'+it.dims.map(function(d){
@@ -316,7 +481,7 @@ var SITE_CONFIG = {
         : '<p><span class="ph">[PLACEHOLDER: dimensions, materials and construction details for '+esc(it.name)+']</span></p>')+
         '<a class="btn" data-quote href="'+quoteHref(it,null)+'">Request a quote</a></div>'+(seat ? pickerHtml() : '')+'</div>';
       dlg.classList.remove('picking'); dlg.classList.toggle('seat', seat);
-      if(seat) renderSel();
+      if(seat) renderSel(); else favNotify();
       dlg.currentItem = it;
       dlg.showModal();
     };
@@ -469,6 +634,17 @@ var SITE_CONFIG = {
     }
     showChip();
 
+    // "Your Saved Favorites" panel (live: remove x updates localStorage + panel)
+    var favPanel = $('#fav-panel');
+    var renderFavPanel = function(list){
+      if(!favPanel) return;
+      $('[data-fav-list]',favPanel).innerHTML = favListHtml(list);
+      favPanel.hidden = !list.length || !done.hidden;
+      // confirmation already showing: keep its summary, mailto and copy text in sync
+      if(!done.hidden) renderDone();
+    };
+    favSubs.push(renderFavPanel); renderFavPanel(favLoad());
+
     // inline validation
     var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     var setErr = function(el, msg){
@@ -494,6 +670,7 @@ var SITE_CONFIG = {
       return [
         ['Name', fe['name'].value.trim()], ['Email', fe['email'].value.trim()], ['Phone', fe['phone'].value.trim()],
         ['Piece', pieceSel ? pieceSel.value : ''], ['Fabric', x ? x.label : (fabSel ? fabSel.value : '')],
+        ['Saved favorites', favLoad().map(function(f){ return '- '+favLine(favView(f)); }).join('\n')],
         ['Dimensions / room notes', fe['dims'].value.trim()], ['Message', fe['message'].value.trim()]
       ];
     };
@@ -509,9 +686,19 @@ var SITE_CONFIG = {
         if(r[0]==='Fabric' && x) v = '<span class="q-sumfab"><img src="'+x.img+'" alt="" width="600" height="600">'+v+'</span>';
         if(r[0]==='Phone' && !r[1]) return '';
         if(r[0]==='Message' && !r[1]) return '';
+        if(r[0]==='Saved favorites'){
+          var fl = favLoad(); if(!fl.length) return '';
+          v = '<ul class="q-favs">'+fl.map(function(f){
+            var fv = favView(f);
+            return '<li>'+(fv.thumb ? '<img src="'+esc(fv.thumb)+'" alt="" width="900" height="675"'+(fv.fallback && fv.fallback!==fv.thumb ? ' data-fallback="'+esc(fv.fallback)+'"' : '')+'>' : '')+
+              '<span><strong>'+esc(fv.name)+'</strong>'+esc(fv.fabText)+'</span></li>';
+          }).join('')+'</ul>';
+          return '<div><dt>Saved favorites ('+fl.length+')</dt><dd>'+v+'</dd></div>';
+        }
         return '<div><dt>'+esc(r[0])+'</dt><dd>'+v+'</dd></div>';
       }).join('');
-      var piece = pieceSel && pieceSel.value ? pieceSel.value : 'custom furniture';
+      var nFav = favLoad().length;
+      var piece = pieceSel && pieceSel.value ? pieceSel.value+(nFav ? ' + '+nFav+' saved' : '') : (nFav ? nFav+' saved piece'+(nFav>1?'s':'') : 'custom furniture');
       $('#quote-mailto').href = 'mailto:'+TO+'?subject='+encodeURIComponent('Quote request: '+piece)+'&body='+encodeURIComponent(plain());
       $('#quote-copied').textContent = '';
     };
@@ -522,13 +709,13 @@ var SITE_CONFIG = {
       var bad = check();
       if(bad.length){ bad[0].focus(); return; }
       renderDone();
-      form.hidden = true; done.hidden = false;
+      form.hidden = true; done.hidden = false; if(favPanel) favPanel.hidden = true;
       var intro = $('.q-intro'); if(intro) intro.hidden = true;
       try{ done.focus({preventScroll:true}); }catch(err){ done.focus(); }
       var top = $('#quote'); if(top) top.scrollIntoView({block:'start'});
     });
     $('#quote-edit').addEventListener('click',function(){
-      done.hidden = true; form.hidden = false;
+      done.hidden = true; form.hidden = false; renderFavPanel(favLoad());
       var intro = $('.q-intro'); if(intro) intro.hidden = false;
       fe['name'].focus();
     });
@@ -552,5 +739,35 @@ var SITE_CONFIG = {
         navigator.clipboard.writeText(t).then(function(){ say(true); }, function(){ say(fallbackCopy(t)); });
       } else say(fallbackCopy(t));
     });
+  }
+  // floating "Saved (n)" bar + drawer (Home, Products, Fabrics)
+  if($('[data-spotlight]') || $('#catalog') || $('#fabrics')){
+    var fb = document.createElement('div');
+    fb.className = 'favbar'; fb.hidden = true; fb.setAttribute('role','region'); fb.setAttribute('aria-label','Saved favorites');
+    fb.innerHTML =
+      '<div class="favbar-drawer" id="favbar-drawer" hidden>'+
+        '<div class="favbar-dh"><strong>Your saved favorites</strong><button type="button" class="fav-clear" data-fav-clear>Clear all</button></div>'+
+        '<ul class="fav-list" data-fav-list></ul>'+
+      '</div>'+
+      '<div class="favbar-bar">'+
+        '<button type="button" class="favbar-toggle" aria-expanded="false" aria-controls="favbar-drawer">'+
+          '<span class="fav-ic" aria-hidden="true">'+HEART_ON+'</span><span class="favbar-n">Saved (0)</span>'+
+          '<svg class="favbar-chev" viewBox="0 0 12 8" width="12" height="8" aria-hidden="true" focusable="false"><path d="M1 7l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>'+
+        '<a class="btn favbar-cta" href="contact.html?favorites=1#quote"><span class="favbar-cta-l">Quote Saved Items</span><span class="favbar-cta-s">Get a quote</span>&nbsp;&rarr;</a>'+
+      '</div>';
+    document.body.appendChild(fb);
+    var fbTg = $('.favbar-toggle',fb), fbDr = $('.favbar-drawer',fb);
+    var setDrawer = function(o){ fbDr.hidden = !o; fbTg.setAttribute('aria-expanded', o); fb.classList.toggle('open', o); };
+    var renderBar = function(list){
+      var n = list.length;
+      fb.hidden = !n; document.body.classList.toggle('has-favbar', !!n);
+      $('.favbar-n',fb).textContent = 'Saved ('+n+')';
+      $('[data-fav-list]',fb).innerHTML = favListHtml(list);
+      if(!n){ var wasOpen = !fbDr.hidden; setDrawer(false); if(wasOpen && fb.contains(document.activeElement)) document.activeElement.blur(); }
+    };
+    fbTg.addEventListener('click',function(){ setDrawer(fbDr.hidden); });
+    document.addEventListener('keydown',function(e){ if(!fbDr.hidden && (e.key==='Escape'||e.key==='Esc') && !document.querySelector('dialog[open]')){ setDrawer(false); fbTg.focus(); } });
+    document.addEventListener('click',function(e){ if(!fbDr.hidden && !fb.contains(e.target) && document.contains(e.target)) setDrawer(false); });
+    favSubs.push(renderBar); renderBar(favLoad());
   }
 })();
