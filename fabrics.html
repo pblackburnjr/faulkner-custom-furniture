@@ -30,8 +30,15 @@
 </div></section>
 <section class="section"><div class="wrap">
   <p class="center">Contact us for samples!</p>
-  <div class="cat-nav" id="famnav" style="margin:0 0 40px"></div>
+  <div class="fab-filter">
+    <h2 id="cf-label">Filter by color family</h2>
+    <div class="fbtns" id="colorfilter" role="group" aria-labelledby="cf-label"></div>
+    <div class="fab-status"><p id="fabcount" aria-live="polite"></p><button type="button" class="fab-clear" id="fabclear" hidden>Clear filter (show all)</button></div>
+    <h2 class="fab-sub" id="fl-label" style="margin-top:18px">Jump to a fabric line</h2>
+    <nav class="cat-nav" id="famnav" aria-labelledby="fl-label" style="margin-top:0"></nav>
+  </div>
   <div id="fabrics"></div>
+  <dialog id="swatchzoom" aria-label="Larger swatch view"></dialog>
   <noscript><p>Please enable JavaScript to browse fabrics, or <a href="contact.html">contact us</a>.</p></noscript>
   <p class="center">Choose one of our standard fabrics or send your own! Have your own fabric? Send it to our workshop and we’ll cover one of our signature pieces for you.</p>
   <div class="panel" style="margin-top:36px">
