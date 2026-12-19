@@ -25,7 +25,7 @@ var CATEGORIES = [
     { name:'Abigail Sofa', price:'$2,350.00' },
     { name:'Carla Sofa',   price:'$2,350.00' },
     { name:'Cube Sofa',    price:null, img:P+'cube-sofa-ai.jpg', previewDir:'assets/previews/cube-sofa/' },
-    { name:'Nash Sofa',    price:'$2,350.00', img:P+'nash-sofa-ai.jpg',
+    { name:'Nash Sofa',    price:'$2,350.00', img:P+'nash-sofa-ai.jpg', previewDir:'assets/previews/nash-sofa/',
       desc:'You will love the classic lines of this traditional sofa with English roll arms.',
       dims:[['Overall height','34"'],['Front to back','34"'],['Side to side','88"'],['Back cushion','20"'],['Seat depth','22.5"'],['Seat height','20"']] },
     { name:'Promo Sofa',   price:'$2,350.00', img:P+'promo-sofa-ai.jpg',
