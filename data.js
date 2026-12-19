@@ -30,7 +30,7 @@ var CATEGORIES = [
       dims:[['Overall height','34"'],['Front to back','34"'],['Side to side','88"'],['Back cushion','20"'],['Seat depth','22.5"'],['Seat height','20"']] },
     { name:'Promo Sofa',   price:'$2,350.00', img:P+'promo-sofa-ai.jpg', previewDir:'assets/previews/promo-sofa/',
       desc:'No matter what your style, this sofa can complement your decor.' },
-    { name:'Restoration Sofa', price:null, img:P+'restoration-sofa-ai.jpg',
+    { name:'Restoration Sofa', price:null, img:P+'restoration-sofa-ai.jpg', previewDir:'assets/previews/restoration-sofa/',
       desc:'The sloped arms give a unique look to casual comfort.',
       dims:[['Overall height','34"'],['Front to back','39"'],['Side to side','90"'],['Back cushion','18"'],['Seat depth','23"'],['Seat height','18"']] },
     { name:'Terri Sofa',   price:null, img:P+'terri-sofa-ai.jpg' },
