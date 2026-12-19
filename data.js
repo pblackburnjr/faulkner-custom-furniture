@@ -28,7 +28,7 @@ var CATEGORIES = [
     { name:'Nash Sofa',    price:'$2,350.00', img:P+'nash-sofa-ai.jpg', previewDir:'assets/previews/nash-sofa/',
       desc:'You will love the classic lines of this traditional sofa with English roll arms.',
       dims:[['Overall height','34"'],['Front to back','34"'],['Side to side','88"'],['Back cushion','20"'],['Seat depth','22.5"'],['Seat height','20"']] },
-    { name:'Promo Sofa',   price:'$2,350.00', img:P+'promo-sofa-ai.jpg',
+    { name:'Promo Sofa',   price:'$2,350.00', img:P+'promo-sofa-ai.jpg', previewDir:'assets/previews/promo-sofa/',
       desc:'No matter what your style, this sofa can complement your decor.' },
     { name:'Restoration Sofa', price:null, img:P+'restoration-sofa-ai.jpg',
       desc:'The sloped arms give a unique look to casual comfort.',
