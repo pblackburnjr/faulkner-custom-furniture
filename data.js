@@ -34,7 +34,7 @@ var CATEGORIES = [
       desc:'The sloped arms give a unique look to casual comfort.',
       dims:[['Overall height','34"'],['Front to back','39"'],['Side to side','90"'],['Back cushion','18"'],['Seat depth','23"'],['Seat height','18"']] },
     { name:'Terri Sofa',   price:null, img:P+'terri-sofa-ai.jpg', previewDir:'assets/previews/terri-sofa/' },
-    { name:'Westin Sofa',  price:null, img:P+'westin-sofa-ai.jpg',
+    { name:'Westin Sofa',  price:null, img:P+'westin-sofa-ai.jpg', previewDir:'assets/previews/westin-sofa/',
       desc:'One of our most popular sofas, it has a high back for maximum comfort.',
       dims:[['Overall height','38"'],['Front to back','38"'],['Side to side','90"'],['Back cushion','20"'],['Seat depth','23"'],['Seat height','25"']] }
   ]},
