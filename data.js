@@ -99,7 +99,7 @@ var CATEGORIES = [
     ] },
     { name:'Westin Chair',  price:'$1,000.00', img:P+'westin-chair-ai.jpg', previewDir:'assets/previews/westin-chair/',
       dims:[['Overall height','38"'],['Front to back','37"'],['Width','30.5"'],['Back cushion','24"'],['Seat depth','24"'],['Seat height','18.5"']] },
-    { name:'Wynne Chair',   price:'$1,000.00', img:P+'wynne-chair-ai.jpg',
+    { name:'Wynne Chair',   price:'$1,000.00', img:P+'wynne-chair-ai.jpg', previewDir:'assets/previews/wynne-chair/',
       dims:[['Overall height','37"'],['Front to back','37"'],['Width','30"'],['Back cushion','18.5"'],['Seat depth','22"'],['Seat height','20"']] }
   ]},
   { id:'ottomans', name:'Ottomans', items:[
