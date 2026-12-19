@@ -41,7 +41,7 @@ var CATEGORIES = [
   { id:'chairs', name:'Chairs', items:[
     { name:'Abigail Chair', price:'$1,000.00' },
     { name:'Carla Chair',   price:'$1,000.00' },
-    { name:'Claire Chair',  price:'$1,000.00', img:P+'claire-chair-ai.jpg', note:'INTERNAL: photo is a small dimension screenshot; not named on their current site; confirm it is Claire' },
+    { name:'Claire Chair',  price:'$1,000.00', img:P+'claire-chair-ai.jpg', previewDir:'assets/previews/claire-chair/', note:'INTERNAL: photo is a small dimension screenshot; not named on their current site; confirm it is Claire' },
     { name:'Cube Chair',    price:null, img:P+'cube-chair-ai.jpg',
       dims:[['Width','29.5"'],['Front to back','32.5"'],['Arm height','31"'],['Back cushion','18"'],['Seat depth','19"'],['Seat height','20"']] },
     { name:'Deanna Chair',  price:'$1,000.00', img:P+'deanna-chair-ai.jpg',
