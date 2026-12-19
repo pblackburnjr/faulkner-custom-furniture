@@ -86,13 +86,13 @@ var SITE_CONFIG = {
 
     var picHtml = function(){
       var it = st.it, sel = st.sel;
-      var real = sel && it.realPhotos && it.realPhotos[sel.label];
-      if(real){
-        return '<figure class="pic-main"><img src="'+real+'" alt="'+esc(it.name+' in '+sel.label)+'"><figcaption class="pic-cap">Shown in '+esc(sel.label)+'</figcaption></figure>';
-      }
       if(sel && it.previewDir && sel.slug){
         return '<figure class="pic-main"><img src="'+it.previewDir+sel.slug+'.jpg" alt="'+esc('Preview of '+it.name+' in '+sel.label)+'" data-preview>'+
           '<figcaption class="pic-cap pic-cap-preview">Preview in '+esc(sel.label)+'</figcaption></figure>';
+      }
+      var real = sel && it.realPhotos && it.realPhotos[sel.label];
+      if(real){
+        return '<figure class="pic-main"><img src="'+real+'" alt="'+esc(it.name+' in '+sel.label)+'"><figcaption class="pic-cap">Shown in '+esc(sel.label)+'</figcaption></figure>';
       }
       var main = '<figure class="pic-main">'+pic(it).replace(' loading="lazy"','')+
         (it.fabric && (!sel || sel.label===it.fabric) ? '<figcaption class="pic-cap">Shown in '+esc(it.fabric)+'</figcaption>' : '')+'</figure>';
