@@ -7,21 +7,19 @@ var P = 'assets/products/', F = 'assets/fabrics/';
 /* Seating categories get the 64-fabric picker in the product dialog (headboards do not).
    Per-item picker data (seating only):
      fabric:     board fabric shown in the item's main photo, "Family, Color" (only where known)
-     realPhotos: { "Family, Color": real photo of THIS product in that board fabric } (real photos only, no AI images)
      previewDir: folder of AI previews of THIS product, one per board fabric: previewDir + <fabric slug>.jpg
-                 (slug = board image name, e.g. 'hailey-cotton'). Shown captioned "Preview in ..."; realPhotos win.
+                 (slug = board image name, e.g. 'hailey-cotton'). Shown captioned "Preview in ...".
    `variants` arrays are kept as data only; they are no longer rendered as chips. */
 var SEATING_CATS = ['sectionals','sofas','chairs','ottomans'];
 var CATEGORIES = [
   { id:'sectionals', name:'Sectionals', blurb:'Standard sectionals are 9 x 9 ft (108" x 108") but are fully customizable to your dimensions and configuration.', items:[
     { name:'Abigail Sectional', price:'$4,850.00', img:P+'abigail-sectional-ai.jpg', note:'INTERNAL: photo matched to this name by guess in first draft; styled room scene; confirm with client',
-      fabric:'Phoenix, Pearl', previewDir:'assets/previews/abigail-sectional/' /* INTERNAL: main-photo fabric is a guess, see note above */,
-      realPhotos:{ 'Hercules, Navy':P+'abigail-sectional-hercules-navy-high.png' }, variants:[
+      fabric:'Phoenix, Pearl', previewDir:'assets/previews/abigail-sectional/' /* INTERNAL: main-photo fabric is a guess, see note above */, variants:[
       { name:'Phoenix Pearl', img:P+'abigail-sectional-ai.jpg', swatch:F+'board/phoenix-pearl.jpg' },
       { name:'Hercules Navy', img:P+'abigail-sectional-hercules-navy-high.png', swatch:F+'board/hercules-navy.jpg' }
     ] },
     { name:'Carla Sectional',   price:'$4,850.00' },
-    { name:'Promo Sectional',   price:'$4,850.00', img:P+'promo-sectional-ai.jpg' }
+    { name:'Promo Sectional',   price:'$4,850.00', img:P+'promo-sectional-ai.jpg', previewDir:'assets/previews/promo-sectional/' }
   ]},
   { id:'sofas', name:'Sofas', blurb:'Sofa length is customizable up to 100" at no extra charge. There is an upcharge to customize depth, or length over 100".', items:[
     { name:'Abigail Sofa', price:'$2,350.00' },
@@ -48,9 +46,7 @@ var CATEGORIES = [
       dims:[['Width','29.5"'],['Front to back','32.5"'],['Arm height','31"'],['Back cushion','18"'],['Seat depth','19"'],['Seat height','20"']] },
     { name:'Deanna Chair',  price:'$1,000.00', img:P+'deanna-chair-ai.jpg',
       dims:[['Overall height','34"'],['Front to back','32"'],['Width','30"'],['Back cushion','20"'],['Seat depth','19"'],['Seat height','20"']],
-      fabric:'Hailey, Cotton', previewDir:'assets/previews/deanna-chair/',
-      realPhotos:{ 'Hailey, Cotton':P+'deanna-chair-high.jpg', 'Phoenix, Beige':P+'deanna-chair-phoenix-beige-high.png', 'Sugarshack, Natural':P+'deanna-chair-sugarshack-natural-high.png',
-                   'Hailey, Natural':P+'deanna-chair-hailey-natural-high.png', 'Meow, Pebble':P+'deanna-chair-meow-pebble-high.png' }, variants:[
+      fabric:'Hailey, Cotton', previewDir:'assets/previews/deanna-chair/', variants:[
       { name:'Hailey Cotton', img:P+'deanna-chair-ai.jpg', swatch:F+'board/hailey-cotton.jpg' },
       { name:'Phoenix Beige', img:P+'deanna-chair-phoenix-beige-high.png', swatch:F+'board/phoenix-beige.jpg' },
       { name:'Sugarshack Natural', img:P+'deanna-chair-sugarshack-natural-high.png', swatch:F+'board/sugarshack-natural.jpg' },
@@ -63,16 +59,14 @@ var CATEGORIES = [
     { name:'Low Arm Cube Chair', price:null, img:P+'low-arm-cube-chair-ai.jpg' },
     { name:'Nash Chair',    price:'$1,000.00', img:P+'nash-chair-ai.jpg',
       dims:[['Overall height','37"'],['Front to back','36"'],['Width','32"'],['Back cushion','23"'],['Seat depth','24"'],['Seat height','19"']],
-      fabric:'Hailey, Cotton',
-      realPhotos:{ 'Hailey, Cotton':P+'nash-chair-high.png', 'Sugarshack, Hemp':P+'nash-chair-sugarshack-hemp-high.png', 'Sugarshack, Natural':P+'nash-chair-sugarshack-natural-high.png' }, variants:[
+      fabric:'Hailey, Cotton', variants:[
       { name:'Hailey Cotton', img:P+'nash-chair-ai.jpg', swatch:F+'board/hailey-cotton.jpg' },
       { name:'Sugarshack Hemp', img:P+'nash-chair-sugarshack-hemp-high.png', swatch:F+'board/sugarshack-hemp.jpg' },
       { name:'Sugarshack Natural', img:P+'nash-chair-sugarshack-natural-high.png', swatch:F+'board/sugarshack-natural.jpg' }
     ] },
     { name:'Terri Chair',   price:'$1,000.00', img:P+'terri-chair-ai-ss-beige.jpg' /* INTERNAL 2026-12-18: was terri-chair-ai-sugarshack-granite.jpg (Granite not on board); real terri-chair-sugarshack-beige-high.png is only 399x400, too soft for the card grid */,
       dims:[['Overall height','36"'],['Front to back','29"'],['Width','28"'],['Back cushion','23"'],['Seat depth','24"'],['Seat height','19"']],
-      fabric:'Sugarshack, Beige',
-      realPhotos:{ 'Meow, Spa':P+'terri-chair-meow-spa-high.png', 'Sugarshack, Beige':P+'terri-chair-sugarshack-beige-high.png' }, variants:[
+      fabric:'Sugarshack, Beige', variants:[
       { name:'Doyle', img:P+'terri-chair-ai-doyle.jpg', swatch:null, oldSwatch:F+'thumbs/doyle-high.jpg' } /* INTERNAL: colorway unknown (white w/ grey stripe), not matched to a board Doyle; image hidden, name chip only */,
       { name:'Avant Garde Linen/Blue', img:P+'terri-chair-ai-ag-linen-blue.jpg', swatch:F+'board/avant-garde-linen-blue.jpg' },
       { name:'Avant Garde Linen/Taupe', img:P+'terri-chair-ai-ag-linen-taupe.jpg', swatch:F+'board/avant-garde-linen-taupe.jpg' },
