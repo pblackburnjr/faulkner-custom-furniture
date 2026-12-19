@@ -15,7 +15,7 @@ var SEATING_CATS = ['sectionals','sofas','chairs','ottomans'];
 var CATEGORIES = [
   { id:'sectionals', name:'Sectionals', blurb:'Standard sectionals are 9 x 9 ft (108" x 108") but are fully customizable to your dimensions and configuration.', items:[
     { name:'Abigail Sectional', price:'$4,850.00', img:P+'abigail-sectional-ai.jpg', note:'INTERNAL: photo matched to this name by guess in first draft; styled room scene; confirm with client',
-      fabric:'Phoenix, Pearl' /* INTERNAL: main-photo fabric is a guess, see note above */,
+      fabric:'Phoenix, Pearl', previewDir:'assets/previews/abigail-sectional/' /* INTERNAL: main-photo fabric is a guess, see note above */,
       realPhotos:{ 'Hercules, Navy':P+'abigail-sectional-hercules-navy-high.png' }, variants:[
       { name:'Phoenix Pearl', img:P+'abigail-sectional-ai.jpg', swatch:F+'board/phoenix-pearl.jpg' },
       { name:'Hercules Navy', img:P+'abigail-sectional-hercules-navy-high.png', swatch:F+'board/hercules-navy.jpg' }
