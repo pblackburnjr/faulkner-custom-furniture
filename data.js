@@ -64,7 +64,7 @@ var CATEGORIES = [
       { name:'Sugarshack Hemp', img:P+'nash-chair-sugarshack-hemp-high.png', swatch:F+'board/sugarshack-hemp.jpg' },
       { name:'Sugarshack Natural', img:P+'nash-chair-sugarshack-natural-high.png', swatch:F+'board/sugarshack-natural.jpg' }
     ] },
-    { name:'Terri Chair',   price:'$1,000.00', img:P+'terri-chair-ai-ss-beige.jpg' /* INTERNAL 2026-12-18: was terri-chair-ai-sugarshack-granite.jpg (Granite not on board); real terri-chair-sugarshack-beige-high.png is only 399x400, too soft for the card grid */,
+    { name:'Terri Chair',   price:'$1,000.00', img:P+'terri-chair-ai-ss-beige.jpg', previewDir:'assets/previews/terri-chair/' /* INTERNAL 2026-12-18: was terri-chair-ai-sugarshack-granite.jpg (Granite not on board); real terri-chair-sugarshack-beige-high.png is only 399x400, too soft for the card grid */,
       dims:[['Overall height','36"'],['Front to back','29"'],['Width','28"'],['Back cushion','23"'],['Seat depth','24"'],['Seat height','19"']],
       fabric:'Sugarshack, Beige', variants:[
       { name:'Doyle', img:P+'terri-chair-ai-doyle.jpg', swatch:null, oldSwatch:F+'thumbs/doyle-high.jpg' } /* INTERNAL: colorway unknown (white w/ grey stripe), not matched to a board Doyle; image hidden, name chip only */,
