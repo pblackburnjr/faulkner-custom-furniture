@@ -57,7 +57,7 @@ var CATEGORIES = [
       dims:[['Overall height','31"'],['Arm height','23"'],['Front to back','29"'],['Width','29"'],['Inside back','14"'],['Seat depth','24"'],['Seat height','18"']] },
     { name:'Estelle Chair', price:'$1,000.00' },
     { name:'Low Arm Cube Chair', price:null, img:P+'low-arm-cube-chair-ai.jpg', previewDir:'assets/previews/low-arm-cube-chair/' },
-    { name:'Nash Chair',    price:'$1,000.00', img:P+'nash-chair-ai.jpg',
+    { name:'Nash Chair',    price:'$1,000.00', img:P+'nash-chair-ai.jpg', previewDir:'assets/previews/nash-chair/',
       dims:[['Overall height','37"'],['Front to back','36"'],['Width','32"'],['Back cushion','23"'],['Seat depth','24"'],['Seat height','19"']],
       fabric:'Hailey, Cotton', variants:[
       { name:'Hailey Cotton', img:P+'nash-chair-ai.jpg', swatch:F+'board/hailey-cotton.jpg' },
