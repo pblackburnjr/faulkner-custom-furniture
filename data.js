@@ -103,7 +103,7 @@ var CATEGORIES = [
       dims:[['Overall height','37"'],['Front to back','37"'],['Width','30"'],['Back cushion','18.5"'],['Seat depth','22"'],['Seat height','20"']] }
   ]},
   { id:'ottomans', name:'Ottomans', items:[
-    { name:'Sumner Ottomans (Pair)', price:'$350.00', img:P+'sumner-ottomans-ai.jpg' },
+    { name:'Sumner Ottomans (Pair)', price:'$350.00', img:P+'sumner-ottomans-ai.jpg', previewDir:'assets/previews/sumner-ottomans-pair/' },
     { name:'Round Ottoman',          price:null, img:P+'round-ottoman-ai.jpg' },
     { name:'Bench Ottoman',          price:null },
     { name:'Octagon Sumner Ottoman', price:null }
