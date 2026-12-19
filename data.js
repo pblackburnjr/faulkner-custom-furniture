@@ -8,6 +8,8 @@ var P = 'assets/products/', F = 'assets/fabrics/';
    Per-item picker data (seating only):
      fabric:     board fabric shown in the item's main photo, "Family, Color" (only where known)
      realPhotos: { "Family, Color": real photo of THIS product in that board fabric } (real photos only, no AI images)
+     previewDir: folder of AI previews of THIS product, one per board fabric: previewDir + <fabric slug>.jpg
+                 (slug = board image name, e.g. 'hailey-cotton'). Shown captioned "Preview in ..."; realPhotos win.
    `variants` arrays are kept as data only; they are no longer rendered as chips. */
 var SEATING_CATS = ['sectionals','sofas','chairs','ottomans'];
 var CATEGORIES = [
@@ -46,7 +48,7 @@ var CATEGORIES = [
       dims:[['Width','29.5"'],['Front to back','32.5"'],['Arm height','31"'],['Back cushion','18"'],['Seat depth','19"'],['Seat height','20"']] },
     { name:'Deanna Chair',  price:'$1,000.00', img:P+'deanna-chair-ai.jpg',
       dims:[['Overall height','34"'],['Front to back','32"'],['Width','30"'],['Back cushion','20"'],['Seat depth','19"'],['Seat height','20"']],
-      fabric:'Hailey, Cotton',
+      fabric:'Hailey, Cotton', previewDir:'assets/previews/deanna-chair/',
       realPhotos:{ 'Hailey, Cotton':P+'deanna-chair-high.jpg', 'Phoenix, Beige':P+'deanna-chair-phoenix-beige-high.png', 'Sugarshack, Natural':P+'deanna-chair-sugarshack-natural-high.png',
                    'Hailey, Natural':P+'deanna-chair-hailey-natural-high.png', 'Meow, Pebble':P+'deanna-chair-meow-pebble-high.png' }, variants:[
       { name:'Hailey Cotton', img:P+'deanna-chair-ai.jpg', swatch:F+'board/hailey-cotton.jpg' },

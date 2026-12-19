@@ -74,7 +74,8 @@ var SITE_CONFIG = {
   if(dlg){
     var FLIST = [];
     FABRICS.forEach(function(f){ f.items.forEach(function(s){
-      FLIST.push({ fam:f.fam, color:s[0], img:F+s[1], tag:s[2]||'', label:f.fam+', '+s[0] });
+      FLIST.push({ fam:f.fam, color:s[0], img:F+s[1], tag:s[2]||'', label:f.fam+', '+s[0],
+        slug:s[1].replace(/^board\//,'').replace(/\.jpg$/,'') });
     }); });
     var byLabel = function(l){ return FLIST.filter(function(x){return x.label===l})[0] || null; };
     var isSeat = function(it){ return typeof SEATING_CATS!=='undefined' && SEATING_CATS.indexOf(it.catId)>-1; };
@@ -89,6 +90,10 @@ var SITE_CONFIG = {
       if(real){
         return '<figure class="pic-main"><img src="'+real+'" alt="'+esc(it.name+' in '+sel.label)+'"><figcaption class="pic-cap">Shown in '+esc(sel.label)+'</figcaption></figure>';
       }
+      if(sel && it.previewDir && sel.slug){
+        return '<figure class="pic-main"><img src="'+it.previewDir+sel.slug+'.jpg" alt="'+esc('Preview of '+it.name+' in '+sel.label)+'" data-preview>'+
+          '<figcaption class="pic-cap pic-cap-preview">Preview in '+esc(sel.label)+'</figcaption></figure>';
+      }
       var main = '<figure class="pic-main">'+pic(it).replace(' loading="lazy"','')+
         (it.fabric && (!sel || sel.label===it.fabric) ? '<figcaption class="pic-cap">Shown in '+esc(it.fabric)+'</figcaption>' : '')+'</figure>';
       if(!sel || sel.label===it.fabric) return main;
@@ -98,6 +103,14 @@ var SITE_CONFIG = {
     var renderSel = function(){
       var it = st.it, sel = st.sel, pc = $('.dlg>.pic',dlg);
       if(pc){ pc.innerHTML = picHtml(); pc.classList.toggle('has-sw', !!$('.swcard',pc)); }
+      var pv = pc && $('img[data-preview]',pc);
+      if(pv) pv.onerror = function(){
+        // preview missing: fall back once to the product photo, no retry loop
+        pv.onerror = null;
+        var cap = pv.parentNode && pv.parentNode.querySelector('.pic-cap');
+        if(cap){ cap.className = 'pic-cap'; cap.textContent = 'Preview coming soon for '+sel.label; }
+        if(it.img){ pv.src = it.img; pv.alt = it.name; } else pv.remove();
+      };
       var bar = $('.fabbar',dlg);
       if(bar){
         $('.fb-thumb',bar).innerHTML = sel ? '<img src="'+sel.img+'" alt="">' : '';

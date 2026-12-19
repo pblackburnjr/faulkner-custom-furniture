@@ -355,6 +355,9 @@ dialog.seat{max-width:1080px}
 .pic-main{margin:0;width:100%}
 .pic-main .nophoto{min-height:260px}
 .pic-cap{margin:8px 0 0;text-align:center;font-size:.88rem;color:var(--text)}
+.pic-cap-preview{display:table;margin:10px auto 0;padding:4px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;
+  font-family:var(--serif);font-style:italic;font-size:.86rem;letter-spacing:.02em;line-height:1.4;color:var(--green);max-width:100%}
+@media(max-width:600px){.pic-cap-preview{font-size:.8rem;padding:3px 12px}}
 .swcard{margin:0;width:100%;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:10px}
 .swcard img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:3px}
 .swcard figcaption{margin-top:8px;font-size:.88rem;line-height:1.4;text-align:center}
