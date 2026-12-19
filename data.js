@@ -104,7 +104,7 @@ var CATEGORIES = [
   ]},
   { id:'ottomans', name:'Ottomans', items:[
     { name:'Sumner Ottomans (Pair)', price:'$350.00', img:P+'sumner-ottomans-ai.jpg', previewDir:'assets/previews/sumner-ottomans-pair/' },
-    { name:'Round Ottoman',          price:null, img:P+'round-ottoman-ai.jpg' },
+    { name:'Round Ottoman',          price:null, img:P+'round-ottoman-ai.jpg', previewDir:'assets/previews/round-ottoman/' },
     { name:'Bench Ottoman',          price:null },
     { name:'Octagon Sumner Ottoman', price:null }
   ]},
