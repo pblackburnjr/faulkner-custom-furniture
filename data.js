@@ -24,7 +24,7 @@ var CATEGORIES = [
   { id:'sofas', name:'Sofas', blurb:'Sofa length is customizable up to 100" at no extra charge. There is an upcharge to customize depth, or length over 100".', items:[
     { name:'Abigail Sofa', price:'$2,350.00' },
     { name:'Carla Sofa',   price:'$2,350.00' },
-    { name:'Cube Sofa',    price:null, img:P+'cube-sofa-ai.jpg' },
+    { name:'Cube Sofa',    price:null, img:P+'cube-sofa-ai.jpg', previewDir:'assets/previews/cube-sofa/' },
     { name:'Nash Sofa',    price:'$2,350.00', img:P+'nash-sofa-ai.jpg',
       desc:'You will love the classic lines of this traditional sofa with English roll arms.',
       dims:[['Overall height','34"'],['Front to back','34"'],['Side to side','88"'],['Back cushion','20"'],['Seat depth','22.5"'],['Seat height','20"']] },
