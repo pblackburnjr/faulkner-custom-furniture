@@ -53,7 +53,7 @@ var CATEGORIES = [
       { name:'Hailey Natural', img:P+'deanna-chair-hailey-natural-high.png', swatch:F+'board/hailey-natural.jpg' },
       { name:'Meow Pebble', img:P+'deanna-chair-meow-pebble-high.png', swatch:F+'board/meow-pebble.jpg' }
     ] },
-    { name:'Emory Chair',   price:'$1,000.00', img:P+'emory-chair-ai.jpg', note:'INTERNAL: spelling Emory vs Emery unconfirmed; current site uses both',
+    { name:'Emory Chair',   price:'$1,000.00', img:P+'emory-chair-ai.jpg', previewDir:'assets/previews/emory-chair/', note:'INTERNAL: spelling Emory vs Emery unconfirmed; current site uses both',
       dims:[['Overall height','31"'],['Arm height','23"'],['Front to back','29"'],['Width','29"'],['Inside back','14"'],['Seat depth','24"'],['Seat height','18"']] },
     { name:'Estelle Chair', price:'$1,000.00' },
     { name:'Low Arm Cube Chair', price:null, img:P+'low-arm-cube-chair-ai.jpg' },
