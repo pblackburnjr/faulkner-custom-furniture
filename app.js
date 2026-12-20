@@ -9,6 +9,8 @@ var SITE_CONFIG = {
 (function(){
   var $ = function(s,r){return (r||document).querySelector(s)};
   var esc = function(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&'+'amp;','<':'&'+'lt;','>':'&'+'gt;','"':'&'+'quot;'}[c]})};
+  // fabric preview disclaimer (approved wording, Dec 19 2026): used on Products (below toolbar) and in the detail dialog
+  var DISCLAIMER_HTML = '<strong>About our fabric previews:</strong> The furniture previews on this site are digital images that show how a fabric may look on each piece. Colors, texture, and pattern may look different on screen than they do in person, and screens and lighting can change how colors appear. Fabric can also vary slightly from one production run to the next. For the truest look at a color and texture, contact us for samples before you order.';
 
   // mobile menu
   var tg = $('.nav-toggle'), nav = $('.nav'), hdr = $('.site-header');
@@ -285,6 +287,8 @@ var SITE_CONFIG = {
       '</div><p class="sr-only" data-ct-status aria-live="polite"></p>';
     var sent = document.createElement('div'); sent.className = 'ct-sentinel'; sent.setAttribute('aria-hidden','true');
     prod.parentNode.insertBefore(sent, prod); prod.parentNode.insertBefore(tb, prod);
+    var disc = document.createElement('p'); disc.className = 'fabric-disclaimer fd-catalog'; disc.innerHTML = DISCLAIMER_HTML;
+    prod.parentNode.insertBefore(disc, prod);
 
     // keep the toolbar directly below the header: measure header (sticky on mobile only) + toolbar heights
     var root = document.documentElement;
@@ -468,7 +472,8 @@ var SITE_CONFIG = {
       var pre = seat && urlFab && it.previewDir ? urlFab : (seat && it.fabric ? byLabel(it.fabric) : null);
       st = { it:it, sel: pre, pend:null, color:'', line:'', q:'', opener:null };
       var fab = seat ? '<div class="fabbar"><span class="fb-thumb" aria-hidden="true"></span><div class="fb-text"><span class="fb-label">Your fabric</span>'+
-        '<strong class="fb-name" aria-live="polite"></strong></div><button type="button" class="btn ghost fb-btn" data-pk-open>Choose from 64 fabrics</button></div>' : '';
+        '<strong class="fb-name" aria-live="polite"></strong></div><button type="button" class="btn ghost fb-btn" data-pk-open>Choose from 64 fabrics</button></div>'+
+        '<p class="fabric-disclaimer fd-dialog">'+DISCLAIMER_HTML+'</p>' : '';
       dlg.innerHTML = '<div class="dlg"><div class="pic">'+pic(it)+'</div><div class="info">'+
         '<button class="close" aria-label="Close" data-close>&times;</button>'+
         '<h2>'+esc(it.name)+'</h2><p class="price" style="font-size:1.3rem">'+(it.price?(SITE_CONFIG.showStartingAtPrices?esc(priceText(it.price)):esc(it.price)+' <small>(base price)</small>'):priceHtml(null))+'</p>'+
